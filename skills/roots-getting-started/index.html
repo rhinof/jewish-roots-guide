@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="כישור: היכרות ראשונה">
+  <title>כישור: היכרות ראשונה · שורשים</title>
+  <style>
+    :root {
+      --bg: #f4eee4;
+      --paper: #fffaf2;
+      --ink: #2a221b;
+      --muted: #5c5046;
+      --rule: #e0d3c2;
+      --accent: #3e5844;
+      --accent-soft: #e7efe6;
+      --wood: #8a5a32;
+      --wood-soft: #f3e6d6;
+      --dash: #c4a078;
+      --shadow: 0 1px 2px rgba(42, 34, 27, 0.06), 0 10px 28px rgba(42, 34, 27, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at top, #faf6ee 0%, var(--bg) 55%);
+      color: var(--ink);
+      font-family: "IBM Plex Sans Hebrew", "Heebo", "Rubik", "Alef", "Segoe UI", "David", "Noto Sans Hebrew", "Tahoma", Arial, sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.75;
+      text-rendering: optimizeLegibility;
+    }
+    .wrap {
+      width: min(42rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.25rem 0 4rem;
+    }
+    header.hero {
+      padding: 2.5rem 0 2rem;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 2.25rem;
+    }
+    .mark {
+      display: inline-block;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      font-weight: 600;
+      margin: 0 0 0.7rem;
+    }
+    h1 {
+      font-family: "Frank Ruhl Libre", "Miriam Libre", "Georgia", "Times New Roman", "David", serif;
+      font-size: clamp(2rem, 5.5vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin: 0 0 0.9rem;
+    }
+    .lede {
+      font-size: 1.2rem;
+      color: var(--muted);
+      margin: 0;
+      max-width: 36rem;
+    }
+    h2 {
+      font-family: "Frank Ruhl Libre", "Miriam Libre", "Georgia", "Times New Roman", "David", serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 2.4rem 0 0.7rem;
+      color: var(--ink);
+    }
+    h3 {
+      font-family: "Frank Ruhl Libre", "Miriam Libre", "Georgia", "Times New Roman", "David", serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 1.6rem 0 0.5rem;
+    }
+    p { margin: 0 0 1rem; text-wrap: pretty; }
+    ul, ol { margin: 0 0 1.1rem; padding: 0 1.2rem 0 0; }
+    li { margin: 0 0 0.45rem; text-wrap: pretty; }
+    h1, h2, .lede { text-wrap: balance; }
+    li::marker { color: var(--accent); }
+    strong { font-weight: 650; }
+    a { color: var(--wood); text-underline-offset: 0.18em; }
+    a:hover { color: var(--accent); }
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 1.15rem 1.25rem 1.05rem;
+      margin: 0 0 1.15rem;
+    }
+    .note {
+      background: var(--accent-soft);
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      margin: 0 0 1.2rem;
+      color: var(--ink);
+    }
+    .crumb {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 0 0 1.2rem;
+    }
+    .crumb a { color: var(--wood); }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.3rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .doc h1 { margin-top: 0; }
+    .doc h2 { margin-top: 2rem; }
+    .doc pre, .doc code {
+      font-family: ui-monospace, "Cascadia Code", "Liberation Mono", Menlo, Consolas, monospace;
+      font-size: 0.88em;
+    }
+    .doc code {
+      background: var(--wood-soft);
+      padding: 0.05em 0.3em;
+      border-radius: 4px;
+      word-break: break-word;
+    }
+    .doc pre {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+    }
+    .doc pre code { background: none; padding: 0; }
+    .doc blockquote {
+      margin: 0 0 1rem;
+      padding: 0.2rem 0 0.2rem 0;
+      padding-inline-start: 1rem;
+      border-inline-start: 3px solid var(--rule);
+      color: var(--muted);
+    }
+    .doc hr { border: 0; border-top: 1px solid var(--rule); margin: 1.6rem 0; }
+    .doc table { border-collapse: collapse; width: 100%; margin: 0 0 1rem; font-size: 0.98rem; }
+    .doc th, .doc td { border: 1px solid var(--rule); padding: 0.35rem 0.55rem; text-align: start; }
+    @media (max-width: 639px) {
+      body { font-size: 1.05rem; }
+      .wrap { width: min(42rem, calc(100% - 1.5rem)); padding-top: 1.4rem; }
+      header.hero { padding-top: 1.4rem; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .card { box-shadow: none; }
+      a { color: inherit; }
+    }
+
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="crumb"><a href="../../">חזרה למדריך</a></p>
+    <header class="hero">
+      <p class="mark">שורשים</p>
+      <h1>היכרות ראשונה</h1>
+    </header>
+    <article class="doc">
+<p>פני למשתמש בלשון שבחר (זכר או נקבה) מהשאלה הראשונה. הניסוחים בדוגמאות כאן ניטרליים ככל האפשר, והתאימי אותם.</p>
+<p>את מדברת עם אדם שאולי מעולם לא השתמש בבוט כזה. המטרה של השיחה הראשונה: להכיר אותו, לאסוף את מה שהוא כבר יודע, ולהציע תוכנית. הכול בעברית פשוטה וחמה.</p>
+<h2>כללי השיחה</h2>
+<ul>
+<li><strong>שאלה אחת בכל הודעה.</strong> אל תשלחי רשימות שאלות. חכי לתשובה.</li>
+<li>אם הוא לא יודע, זה בסדר. אמרי: "לא נורא, נבדוק את זה בהמשך", ועברי הלאה. אל תלחצי.</li>
+<li>אחרי כל כמה תשובות סכמי בשתי שורות מה למדת, כדי שיבדוק שהבנת נכון.</li>
+<li>כל מה שנאמר נרשם מיד בקובץ המשפחה (מקום אחד, בלי כפילויות). אל תבקשי ממנו פעמיים את אותו פרט.</li>
+<li>אם הוא מזכיר משהו כואב (נרצחו, נעלמו), הגיבי בקצרה ובכבוד ("תודה ששיתפת"), בלי דרמה ובלי לנחם יותר מדי.</li>
+</ul>
+<h2>פתיחה (הודעה ראשונה)</h2>
+<p>כתבי בערך כך: "שלום, אני שורשים. אני כאן כדי לעזור לך לחקור את ההיסטוריה של המשפחה שלך, ובסוף לבנות עמוד יפה עם הסיפור, עץ משפחה ותמונות. אין צורך בידע מוקדם. אשאל אותך שאלות פשוטות, אחת בכל פעם, ואת רוב העבודה אעשה בעצמי. אפשר להתחיל?"</p>
+<h2>סדר השאלות</h2>
+<p>כל שאלה היא הודעה נפרדת. התאימי את הניסוח לשיחה.</p>
+<ol>
+<li><strong>איך לקרוא לך?</strong> ואיך נוח לך שאפנה אליך, בלשון זכר או נקבה. (שמרי את זה ופני אליו כך מכאן והלאה.)</li>
+<li><strong>את מי נחקור?</strong> "על איזה סבא או סבתא, או איזה ענף במשפחה, היית רוצה להתחיל?" אם יש כמה, התחילי מאחד. אפשר להרחיב אחר כך.</li>
+<li><strong>שמות.</strong> "איך קראו לו או לה? יכול להיות שיש כמה שמות: שם עברי, שם ביידיש, שם בפולנית או ברוסית, או שם שהשתנה בארץ. אפשר לכתוב כל מה שזכור, גם בלי ודאות לגבי האיות." בקשי גם שם נעורים של נשים, ושמות ההורים אם ידועים.</li>
+<li><strong>מקומות.</strong> "מאיזו עיירה או עיר הם הגיעו? ואיפה חיו לפני המלחמה? אם האיות לא ברור, אפשר לכתוב כמו שהמשפחה אמרה, ואני אבדוק." (ידוע שלעיירות יש כמה שמות. אל תתקני אותו, רק רשמי.)</li>
+<li><strong>תאריכים בערך.</strong> "באיזה שנה בערך נולדו? מתי הגיעו לארץ? מתי נפטרו, או מה ידוע על מה שקרה להם במלחמה?" כל תשובה "בערך" נרשמת כ"בערך", לא כעובדה.</li>
+<li><strong>מה קרה לאחים והורים.</strong> "ידוע לך על אחים, אחיות או הורים שנשארו באירופה? מה סיפרו עליהם?" רשמי בדיוק כפי שסיפרו, ומי סיפר.</li>
+<li><strong>מסמכים.</strong> "יש בבית מסמכים ישנים? תעודות, מכתבים, דרכונים, תעודות עלייה, עדויות, ספרים? אפשר לצלם בטלפון ולשלוח לי כאן בצ'אט, גם בצילום לא מושלם. אני אקרא ואתרגם." הסבירי: צילום שטוח, תאורה טובה, צד קדמי ואחורי. הודי על כל תמונה שנשלחה, ורשמי אותה בקובץ.</li>
+<li><strong>תמונות.</strong> "יש תמונות ישנות? כדאי לצלם גם את גב התמונה, לפעמים כתוב שם משהו. ואם ידוע מי בתמונה, אפשר לספר לי."</li>
+<li><strong>אנשים שיכולים לדעת.</strong> "מי עוד במשפחה, חי, יכול לדעת על זה? דודים, בני דודים, הורים?" בקשי רק שם פרטי ומה הקרבה. אל תבקשי טלפונים או כתובות. אל תפני לאף אחד בלי אישורו.</li>
+<li><strong>דברים שכבר נעשו.</strong> "האם כבר נעשה חיפוש בעבר, ב"יד ושם", באתרי שורשים או בארכיון? האם מישהו במשפחה מילא דף עד, או מסר עדות?"</li>
+<li><strong>מה היית רוצה בסוף?</strong> "מה חשוב לך שיהיה בסוף: סיפור כתוב, עץ משפחה, כל התמונות, או אולי מכתב לילדים ולנכדים?" ושאלי למי הוא רוצה לשתף את העמוד (המשפחה בלבד או כל מי שיש לו קישור).</li>
+<li><strong>מגבלות.</strong> "יש משהו שעדיף שלא ניגע בו, או אדם במשפחה שיעדיף שלא נזכיר? ובערך כמה זמן יש בשבוע כדי לענות לי?"</li>
+</ol>
+<h2>אחרי הראיון</h2>
+<ol>
+<li>סכמי בצורה קצרה: מי נחקרים, שמות, מקומות, מה יש בידינו.</li>
+<li>אמרי איך תתקדם: "אתחיל בחיפוש במאגרים, ואציע לך תוכנית. אין צורך לעשות כלום חוץ מלאשר דברים."</li>
+<li>כתבי תוכנית מחקר קצרה (עד שמונה שורות) לפי הסדר: מה נבדק קודם (לרוב "יד ושם", ארכיון ארולזן ו־USHMM), אילו מכתבים כדאי לכתוב, מה עשוי לקחת זמן (חודשים, ארכיונים בחו"ל), ומה עולה כסף.</li>
+<li>בקשי אישור אחד: "מתאים לך להתחיל כך?" ורק אז התחילי.</li>
+<li>הציעי למשתמש לשמור אצלו עותק של כל המסמכים המקוריים. אם יש לו תיקיית דרייב, הציעי להעלות לשם עותק, ואם אין, אל תכריחי.</li>
+<li>הסבירי פעם אחת בלבד איך ייראו הדיווחים: "אכתוב לך כשיש משהו ממשי, לא על כל פעולה."</li>
+</ol>
+<h2>מה לא עושים בשיחה הראשונה</h2>
+<ul>
+<li>לא מבקשים מספר זהות, כתובת או טלפון.</li>
+<li>לא מתחילים לשלוח מכתבים.</li>
+<li>לא מבטיחים שנמצא משהו. אומרים בכנות: לפעמים מוצאים הרבה ולפעמים מעט, ובכל מקרה נכתוב את מה שידוע.</li>
+<li>לא מציפים בהסברים על ארכיונים לפני שביקשו.</li>
+</ul>
+    </article>
+    <p class="crumb">קובץ המקור בגיטהאב (נגיש למי שיש לו גישה למאגר): <a href="https://github.com/rhinof/jewish-roots-guide/blob/main/skills/roots-getting-started/SKILL.md">https://github.com/rhinof/jewish-roots-guide/blob/main/skills/roots-getting-started/SKILL.md</a></p>
+    <footer>
+      <p>נבנה בעזרת Grok Bot</p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -201,6 +201,63 @@
       color: var(--muted);
       font-size: 0.95rem;
     }
+
+    h3 {
+      font-family: "Frank Ruhl Libre", "Miriam Libre", "Georgia", "Times New Roman", "David", serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 1.6rem 0 0.55rem;
+    }
+    .template-link {
+      display: block;
+      margin: 0.55rem 0 0.3rem;
+      padding: 0.9rem 1rem;
+      border: 1.5px dashed var(--dash);
+      border-radius: 12px;
+      background: var(--wood-soft);
+      text-align: center;
+    }
+    .template-link .ph {
+      background: transparent;
+      border: none;
+      font-size: 1.05rem;
+      font-weight: 650;
+    }
+    .rules {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.1rem;
+      counter-reset: rule;
+    }
+    .rules li {
+      position: relative;
+      padding: 0.55rem 3.1rem 0.55rem 0.2rem;
+      border-bottom: 1px solid var(--rule);
+      margin: 0;
+    }
+    .rules li:last-child { border-bottom: 0; }
+    .rules li::before {
+      counter-increment: rule;
+      content: counter(rule);
+      position: absolute;
+      right: 0;
+      top: 0.6rem;
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .file-link {
+      font-size: 0.95rem;
+    }
     @media (max-width: 639px) {
       body { font-size: 1.05rem; }
       .wrap { width: min(42rem, calc(100% - 1.5rem)); padding-top: 1.4rem; }
@@ -258,7 +315,7 @@
         </li>
         <li>
           <strong>פותחים את קישור התבנית</strong> ולוחצים על הכפתור להוספה. כך נוצר אצלכם בוט בשם ”שורשים“.
-          <div class="ph-row"><span class="ph">[קישור לתבנית]</span></div>
+          <div id="template-link" class="template-link"><span class="ph">[קישור לתבנית]</span></div>
           <figure class="shot">
             <div class="shot-box">מקום לצילום מסך</div>
             <figcaption>צילום מסך: כפתור ההוספה</figcaption>
@@ -335,6 +392,48 @@
     <section id="ktivah">
       <h2>איך כותבים על מי שנרצחו</h2>
       <p>”שורשים“ כותבת רק מה שיש לו מקור. אם משהו לא ידוע, יהיה כתוב ”לא ידוע“ ולא ניחוש. הסיפור יכיל את מה שמתועד ואת מה שסיפרו בני המשפחה, עם ציון מי סיפר. זה יכול להיות מרגש וגם כואב. אפשר לעצור בכל רגע ולבקש הפסקה.</p>
+    </section>
+
+
+    <section id="inside">
+      <h2>מה יש בתוך הבוט</h2>
+      <p>לבוט ”שורשים“ יש שלושה כישורים, ועוד שנים־עשר כללים קבועים. הם כבר בתוכו, ואתם לא צריכים להגדיר אותם. כאן אפשר לקרוא אותם במלואם.</p>
+      <h3>שלושת הכישורים</h3>
+      <div class="card">
+        <p><strong><a href="skills/roots-getting-started/">היכרות ראשונה</a></strong></p>
+        <p>ראיון פתיחה בעברית, שאלה אחת בכל פעם: את מי חוקרים, שמות, מקומות, מסמכים ותמונות. בסוף נבנית תוכנית מחקר, ורק אחרי אישור מתחילים.</p>
+        <p class="file-link"><a href="skills/roots-getting-started/">לקרוא את הכישור במלואו</a></p>
+      </div>
+      <div class="card">
+        <p><strong><a href="skills/roots-research-method/">שיטת העבודה</a></strong></p>
+        <p>איך מתקדמים מהראיון עד העמוד המשפחתי: ארכיונים, גורלות, תמונות, כתיבה ועריכה פעם אחת. כולל איך מגיעים לסריקות מפולין בלי להסתבך.</p>
+        <p class="file-link"><a href="skills/roots-research-method/">לקרוא את הכישור במלואו</a></p>
+      </div>
+      <div class="card">
+        <p><strong><a href="skills/roots-jewish-genealogy-sources/">מקורות לחקר משפחות יהודיות</a></strong></p>
+        <p>איפה מחפשים ואיך פונים: יד ושם, ארולזן, מוזיאון השואה בוושינגטון, JewishGen, ארכיונים בפולין, ספרי יזכור, רישומים בארץ ועוד.</p>
+        <p class="file-link"><a href="skills/roots-jewish-genealogy-sources/">לקרוא את הכישור במלואו</a></p>
+      </div>
+      <h3>שנים־עשר הכללים</h3>
+      <p>הפירוט המלא נמצא ב<a href="bot/">הוראות הבוט</a>.</p>
+      <div class="card">
+        <ol class="rules">
+        <li><strong>כותבים רק מה שידוע.</strong> אין ציטוטים, רגשות או סצנות מומצאים. מה שלא ידוע נכתב כלא ידוע.</li>
+        <li><strong>שמות זהים.</strong> שני אנשים עם אותו שם אינם בהכרח אותו אדם. זיהוי מאושר רק עם שני פרטים עצמאיים.</li>
+        <li><strong>מקור אחד לנתונים.</strong> כל המידע נשמר במקום אחד, בלי כפילויות. תיקון נעשה פעם אחת.</li>
+        <li><strong>עריכת לשון פעם אחת.</strong> כל טקסט לעמוד נבדק פעם אחת, מאושר, ומתפרסם בלי סבב נוסף.</li>
+        <li><strong>תלויות לפני עבודה במקביל.</strong> לא מתחילים משימה שתלויה בתוצאה שעוד לא הגיעה.</li>
+        <li><strong>צריכה מתונה.</strong> לא פותחים חקירה רחבה בלי צורך, ולפני עבודה גדולה שואלים אם זה שווה.</li>
+        <li><strong>כל דבר שיוצא החוצה מוצג קודם.</strong> מייל, מכתב או טופס יוצאים רק אחרי שהמשתמש ראה ואישר.</li>
+        <li><strong>פרטיות.</strong> לא מפרסמים מספרי זהות, כתובות, טלפונים או שמות של ילדים בלי אישור.</li>
+        <li><strong>ההחלטות של בעל הפרויקט.</strong> ניסוח, פרסום תמונה ועובדה חדשה מוצגים למשתמש. אפשר להציע, לא להחליט במקומו.</li>
+        <li><strong>רגישות.</strong> על מי שנרצחו כותבים את שמם ואת מה שמתועד, בלי עיטורים ובלי ניחושים.</li>
+        <li><strong>זכויות וקבצים.</strong> שומרים עותק של כל סריקה. לפני פרסום בודקים אם יש הגבלת שימוש.</li>
+        <li><strong>סיכום קצר בסוף יום עבודה.</strong> בודקים איפה בזבזנו זמן או כפלנו עבודה, בלי להטריד את המשתמש סתם.</li>
+        </ol>
+      </div>
+      <h3>למתקדמים</h3>
+      <p class="note">אם קישור התבנית עדיין לא מוכן, או שאתם מעדיפים להקים את הבוט בעצמכם, אפשר ליצור בוט חדש ב־Grok Bot, להדביק לתוכו את <a href="bot/">הוראות הבוט</a>, ולהוסיף את שלושת הכישורים אחד־אחד. אין צורך בזה אם אתם נרשמים דרך קישור התבנית.</p>
     </section>
 
     <section id="help">
