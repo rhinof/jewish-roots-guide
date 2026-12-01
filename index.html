@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="מדריך קצר לשימוש בבוט שורשים: חקר היסטוריה משפחתית יהודית, בעיקר משפחות מפולין ומזרח אירופה שעברו את השואה.">
+  <meta name="description" content="עוזרת לחקור את ההיסטוריה של המשפחה היהודית שלך בתקופת השואה. מדריך לבוט שורשים בעברית.">
   <title>שורשים: מדריך קצר לחקר המשפחה</title>
   <style>
     :root {
@@ -212,17 +212,26 @@
     .template-link {
       display: block;
       margin: 0.55rem 0 0.3rem;
-      padding: 0.9rem 1rem;
-      border: 1.5px dashed var(--dash);
-      border-radius: 12px;
-      background: var(--wood-soft);
-      text-align: center;
-    }
-    .template-link .ph {
-      background: transparent;
+      padding: 0;
       border: none;
-      font-size: 1.05rem;
-      font-weight: 650;
+      border-radius: 12px;
+      background: var(--accent);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .template-link a {
+      display: block;
+      padding: 0.9rem 1.1rem;
+      color: #f4faf5;
+      text-decoration: none;
+      font-size: 1.12rem;
+      font-weight: 700;
+      border-radius: 12px;
+    }
+    .template-link a:hover,
+    .template-link a:focus-visible {
+      color: #fff;
+      background: #334a38;
     }
     .rules {
       list-style: none;
@@ -278,12 +287,12 @@
     <header class="hero">
       <p class="mark">מדריך למשתמש</p>
       <h1>חוקרים את שורשי המשפחה עם ”שורשים“</h1>
-      <p class="lede">עוזרת דיגיטלית בעברית, שמלווה אתכם בחקר ההיסטוריה של המשפחה עד לעמוד יפה שאפשר לשתף.</p>
+      <p class="lede">עוזרת לחקור את ההיסטוריה של המשפחה היהודית שלך בתקופת השואה.</p>
     </header>
 
     <section id="ma-ze">
       <h2>מה זה?</h2>
-      <p>”שורשים“ היא עוזרת דיגיטלית שמדברת איתך בעברית ועוזרת לך לברר מי היו הסבים והסבתות שלך, מאיפה הגיעו ומה עבר עליהם, במיוחד אם המשפחה מפולין או ממזרח אירופה ועברה את השואה. היא שואלת שאלות פשוטות, מחפשת במאגרים ובארכיונים, כותבת בשבילך מכתבים (בשפת הארכיון, עם תרגום אליך), ובסוף בונה <strong>עמוד משפחתי יפה</strong> עם הסיפור, עץ משפחה, תמונות ורשימת מקורות. את כל זה אפשר לשלוח לבני המשפחה בקישור.</p>
+      <p>”שורשים“ היא עוזרת לחקור את ההיסטוריה של המשפחה היהודית שלך בתקופת השואה. היא מדברת איתך בעברית, שואלת שאלות פשוטות, מחפשת במאגרים ובארכיונים, כותבת בשבילך מכתבים (בשפת הארכיון, עם תרגום אליך), ובסוף בונה <strong>עמוד משפחתי יפה</strong> עם הסיפור, עץ משפחה, תמונות ורשימת מקורות. את כל זה אפשר לשלוח לבני המשפחה בקישור.</p>
       <p class="note">אין צורך לדעת כלום על בינה מלאכותית. מספיק לדעת לכתוב הודעה בטלפון.</p>
     </section>
 
@@ -314,8 +323,8 @@
           </figure>
         </li>
         <li>
-          <strong>פותחים את קישור התבנית</strong> ולוחצים על הכפתור להוספה. כך נוצר אצלכם בוט בשם ”שורשים“.
-          <div id="template-link" class="template-link"><span class="ph">[קישור לתבנית]</span></div>
+          <strong>פותחים את התבנית</strong> ומוסיפים את הבוט ”שורשים“.
+          <div id="template-link" class="template-link"><a href="https://x.ai/bot/caEmZXmt9T06DKzBzn13E">פתחו את הבוט שורשים</a></div>
           <figure class="shot">
             <div class="shot-box">מקום לצילום מסך</div>
             <figcaption>צילום מסך: כפתור ההוספה</figcaption>
@@ -433,7 +442,7 @@
         </ol>
       </div>
       <h3>למתקדמים</h3>
-      <p class="note">אם קישור התבנית עדיין לא מוכן, או שאתם מעדיפים להקים את הבוט בעצמכם, אפשר ליצור בוט חדש ב־Grok Bot, להדביק לתוכו את <a href="bot/">הוראות הבוט</a>, ולהוסיף את שלושת הכישורים אחד־אחד. אין צורך בזה אם אתם נרשמים דרך קישור התבנית.</p>
+      <p class="note">מי שמעדיף להקים את הבוט בעצמו, בלי קישור התבנית, יכול ליצור בוט חדש ב־Grok Bot, להדביק לתוכו את <a href="bot/">הוראות הבוט</a>, ולהוסיף את שלושת הכישורים אחד־אחד. לרוב אין צורך בזה: אפשר להתחיל בלחיצה על ”פתחו את הבוט שורשים“.</p>
     </section>
 
     <section id="help">
