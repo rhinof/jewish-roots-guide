@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="מדריך קצר לשימוש בבוט שורשים: חקר היסטוריה משפחתית יהודית, בעיקר משפחות מפולין ומזרח אירופה שעברו את השואה.">
+  <title>שורשים: מדריך קצר לחקר המשפחה</title>
+  <style>
+    :root {
+      --bg: #f4eee4;
+      --paper: #fffaf2;
+      --ink: #2a221b;
+      --muted: #5c5046;
+      --rule: #e0d3c2;
+      --accent: #3e5844;
+      --accent-soft: #e7efe6;
+      --wood: #8a5a32;
+      --wood-soft: #f3e6d6;
+      --dash: #c4a078;
+      --shadow: 0 1px 2px rgba(42, 34, 27, 0.06), 0 10px 28px rgba(42, 34, 27, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at top, #faf6ee 0%, var(--bg) 55%);
+      color: var(--ink);
+      font-family: "IBM Plex Sans Hebrew", "Heebo", "Rubik", "Alef", "Segoe UI", "David", "Noto Sans Hebrew", "Tahoma", Arial, sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.75;
+      text-rendering: optimizeLegibility;
+    }
+    .wrap {
+      width: min(42rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.25rem 0 4rem;
+    }
+    header.hero {
+      padding: 2.5rem 0 2rem;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 2.25rem;
+    }
+    .mark {
+      display: inline-block;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      font-weight: 600;
+      margin: 0 0 0.7rem;
+    }
+    h1 {
+      font-family: "Frank Ruhl Libre", "Miriam Libre", "Georgia", "Times New Roman", "David", serif;
+      font-size: clamp(2rem, 5.5vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin: 0 0 0.9rem;
+    }
+    .lede {
+      font-size: 1.2rem;
+      color: var(--muted);
+      margin: 0;
+      max-width: 36rem;
+    }
+    h2 {
+      font-family: "Frank Ruhl Libre", "Miriam Libre", "Georgia", "Times New Roman", "David", serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 2.4rem 0 0.7rem;
+      color: var(--ink);
+    }
+    p { margin: 0 0 1rem; text-wrap: pretty; }
+    ul, ol { margin: 0 0 1.1rem; padding: 0 1.2rem 0 0; }
+    li { margin: 0 0 0.45rem; text-wrap: pretty; }
+    h1, h2, .lede { text-wrap: balance; }
+    li::marker { color: var(--accent); }
+    strong { font-weight: 650; }
+    a {
+      color: var(--wood);
+      text-underline-offset: 0.18em;
+    }
+    a:hover { color: var(--accent); }
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 1.15rem 1.25rem 1.05rem;
+      margin: 0 0 1.15rem;
+    }
+    .steps {
+      list-style: none;
+      padding: 0;
+      counter-reset: step;
+    }
+    .steps li {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 1.05rem 1.15rem 1.05rem 1.15rem;
+      margin: 0 0 0.85rem;
+      padding-right: 3.6rem;
+    }
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      right: 1rem;
+      top: 1.1rem;
+      width: 1.85rem;
+      height: 1.85rem;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .ph {
+      display: inline;
+      background: var(--wood-soft);
+      border: 1px dashed var(--dash);
+      color: #6a4524;
+      padding: 0.05em 0.4em;
+      border-radius: 5px;
+      font-size: 0.95em;
+      white-space: nowrap;
+    }
+    .ph-row { margin: 0.35rem 0 0.15rem; }
+    figure.shot {
+      margin: 0.7rem 0 0.2rem;
+    }
+    .shot-box {
+      height: 6.5rem;
+      border: 1.5px dashed var(--dash);
+      border-radius: 12px;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 8px,
+          rgba(196, 160, 120, 0.07) 8px,
+          rgba(196, 160, 120, 0.07) 16px
+        ),
+        #faf4ea;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8a6a48;
+      font-size: 0.95rem;
+    }
+    figcaption {
+      margin-top: 0.4rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .note {
+      background: var(--accent-soft);
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      margin: 0 0 1.2rem;
+      color: var(--ink);
+    }
+    .times {
+      display: grid;
+      gap: 0.7rem;
+    }
+    @media (min-width: 640px) {
+      .times { grid-template-columns: 1fr 1fr 1fr; }
+    }
+    .times div {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+    }
+    .times strong {
+      display: block;
+      color: var(--accent);
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+    .times span { color: var(--muted); font-size: 1rem; }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.3rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    @media (max-width: 639px) {
+      body { font-size: 1.05rem; }
+      .wrap { width: min(42rem, calc(100% - 1.5rem)); padding-top: 1.4rem; }
+      header.hero { padding-top: 1.4rem; }
+      .steps li { padding-right: 3.3rem; }
+      .shot-box { height: 5.6rem; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .card, .steps li, .times div { box-shadow: none; }
+      .shot-box { break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <p class="mark">מדריך למשתמש</p>
+      <h1>חוקרים את שורשי המשפחה עם ”שורשים“</h1>
+      <p class="lede">עוזרת דיגיטלית בעברית, שמלווה אתכם בחקר ההיסטוריה של המשפחה עד לעמוד יפה שאפשר לשתף.</p>
+    </header>
+
+    <section id="ma-ze">
+      <h2>מה זה?</h2>
+      <p>”שורשים“ היא עוזרת דיגיטלית שמדברת איתך בעברית ועוזרת לך לברר מי היו הסבים והסבתות שלך, מאיפה הגיעו ומה עבר עליהם, במיוחד אם המשפחה מפולין או ממזרח אירופה ועברה את השואה. היא שואלת שאלות פשוטות, מחפשת במאגרים ובארכיונים, כותבת בשבילך מכתבים (בשפת הארכיון, עם תרגום אליך), ובסוף בונה <strong>עמוד משפחתי יפה</strong> עם הסיפור, עץ משפחה, תמונות ורשימת מקורות. את כל זה אפשר לשלוח לבני המשפחה בקישור.</p>
+      <p class="note">אין צורך לדעת כלום על בינה מלאכותית. מספיק לדעת לכתוב הודעה בטלפון.</p>
+    </section>
+
+    <section id="lehakhin">
+      <h2>מה כדאי להכין מראש</h2>
+      <p>אף אחד מהפריטים האלה אינו חובה. אם אין לכם כלום מזה, זה בסדר. ”שורשים“ תתחיל ממה שיש.</p>
+      <div class="card">
+        <ul>
+          <li><strong>שמות:</strong> שמות הסבא והסבתא, כולל שם נעורים של הסבתא, וכל כינוי או איות שהמשפחה מכירה.</li>
+          <li><strong>מקומות:</strong> מאיזו עיירה או עיר, ובערך באילו שנים. גם אם אתם לא בטוחים באיות.</li>
+          <li><strong>מסמכים:</strong> תעודות, מכתבים, דרכונים, תעודות עלייה, עדויות. מצלמים בטלפון, ואפשר להעלות אחר כך.</li>
+          <li><strong>תמונות ישנות:</strong> כולל גב התמונה, אם יש עליו כתב יד.</li>
+          <li><strong>אנשים:</strong> מי עוד במשפחה יודע משהו. מספיק שם וקרבה, לא טלפון.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="hathala">
+      <h2>איך מתחילים</h2>
+      <p>שלושה צעדים. זה הכול.</p>
+      <ol class="steps">
+        <li>
+          <strong>נרשמים ל־Grok Bot</strong> ופותחים חשבון.
+          <div class="ph-row"><span class="ph">[קישור להורדה או להרשמה]</span></div>
+          <figure class="shot">
+            <div class="shot-box">מקום לצילום מסך</div>
+            <figcaption>צילום מסך: מסך ההרשמה</figcaption>
+          </figure>
+        </li>
+        <li>
+          <strong>פותחים את קישור התבנית</strong> ולוחצים על הכפתור להוספה. כך נוצר אצלכם בוט בשם ”שורשים“.
+          <div class="ph-row"><span class="ph">[קישור לתבנית]</span></div>
+          <figure class="shot">
+            <div class="shot-box">מקום לצילום מסך</div>
+            <figcaption>צילום מסך: כפתור ההוספה</figcaption>
+          </figure>
+        </li>
+        <li>
+          <strong>כותבים לה ”שלום“</strong> ועונים על השאלות.
+          <figure class="shot">
+            <div class="shot-box">מקום לצילום מסך</div>
+            <figcaption>צילום מסך: ההודעה הראשונה</figcaption>
+          </figure>
+        </li>
+      </ol>
+    </section>
+
+    <section id="siaha">
+      <h2>מה יקרה בשיחה הראשונה</h2>
+      <p>”שורשים“ תשאל שאלה אחת בכל פעם: איך לקרוא לכם, את מי חוקרים, שמות, מקומות, מה יש בבית. זה לוקח כעשרים עד שלושים דקות, ואפשר לעצור באמצע ולהמשיך בכל זמן. בסוף היא תציע תוכנית עבודה ותבקש אישור להתחיל.</p>
+    </section>
+
+    <section id="me-akhshav">
+      <h2>מה היא עושה מעכשיו</h2>
+      <ul>
+        <li>מחפשת בשמות הנספים ב”יד ושם“, בארכיון ארולזן, במוזיאון השואה בוושינגטון, ב־JewishGen ובמאגרי ארכיונים בפולין.</li>
+        <li>בודקת ספרי יזכור של העיירה.</li>
+        <li>כותבת מכתבים לארכיונים ולרשויות, <strong>ומראה לכם כל מכתב ותרגומו לפני שהוא יוצא</strong>.</li>
+        <li>מחברת את כל המידע לסיפור אחד ובונה עמוד.</li>
+      </ul>
+    </section>
+
+    <section id="zman">
+      <h2>כמה זמן זה לוקח?</h2>
+      <div class="times">
+        <div>
+          <strong>חיפוש ראשוני</strong>
+          <span>מספר ימים, במאגרים הפתוחים.</span>
+        </div>
+        <div>
+          <strong>תשובות מארכיונים</strong>
+          <span>שבועות עד חודשים, ולפעמים יותר משנה. ארכיון ארולזן מציין עד 13 חודשים. זה נורמלי.</span>
+        </div>
+        <div>
+          <strong>עמוד ראשון</strong>
+          <span>אפשר לקבל תוך שבוע או שבועיים, לפי מה שכבר ידוע. הוא יתעדכן כשיגיעו תשובות.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="ma-osim">
+      <h2>מה אתם צריכים לעשות</h2>
+      <ul>
+        <li>לענות לשאלות ולשלוח צילומים.</li>
+        <li>לאשר או לדחות: מכתבים, פרסום תמונות, ניסוח הסיפור.</li>
+        <li>לפעמים נבקש ממך לפתוח קישור לסריקה בארכיון, להוריד או לצלם, ולשלוח את התמונה לכאן. זה קורה בעיקר בסריקות מפולין.</li>
+        <li>לפעמים: להיכנס בעצמכם לאתר שדורש סיסמה או קוד (שורשים תבקש ותסביר).</li>
+        <li>לפעמים: לגשת ללשכת האוכלוסין לקבל מסמך, או לשלם אגרה לארכיון. שורשים תסביר למי, כמה ולמה, והתשלום תמיד בידיים שלכם.</li>
+      </ul>
+    </section>
+
+    <section id="privacy">
+      <h2>פרטיות: מה חשוב לדעת</h2>
+      <div class="card">
+        <ul>
+          <li><strong>שום דבר לא נשלח בשמכם בלי אישור מפורש.</strong> כל מייל, מכתב וטופס יוצגו לכם קודם.</li>
+          <li>סיסמאות, קודי אימות ומספרי כרטיס אשראי <strong>לא נכתבים בצ'אט</strong>. אם נדרש משהו כזה, תקבלו הנחיה איך להזין אותו בצורה בטוחה.</li>
+          <li>מספרי זהות, כתובות, טלפונים ושמות של ילדים <strong>לא יופיעו בעמוד</strong> בלי שתאשרו.</li>
+          <li>בני משפחה חיים: לפני שמזכירים אותם בעמוד, ”שורשים“ תשאל אתכם.</li>
+          <li>שימו לב: העמוד הוא קישור. מי שיש לו את הקישור יכול לראות. תחליטו למי לשלוח.</li>
+          <li>המסמכים המקוריים נשמרים אצלכם. מומלץ לשמור עותק גם בדרייב או במחשב.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="ktivah">
+      <h2>איך כותבים על מי שנרצחו</h2>
+      <p>”שורשים“ כותבת רק מה שיש לו מקור. אם משהו לא ידוע, יהיה כתוב ”לא ידוע“ ולא ניחוש. הסיפור יכיל את מה שמתועד ואת מה שסיפרו בני המשפחה, עם ציון מי סיפר. זה יכול להיות מרגש וגם כואב. אפשר לעצור בכל רגע ולבקש הפסקה.</p>
+    </section>
+
+    <section id="help">
+      <h2>אם משהו לא עובד</h2>
+      <p>כתבו לה: ”לא ברור לי מה קורה“ או ”בואי נתחיל מהתחלה“. היא תסביר שוב.</p>
+      <p>לבעיות טכניות באפליקציה:</p>
+      <p class="ph-row"><span class="ph">[תמיכה של Grok Bot]</span></p>
+      <figure class="shot">
+        <div class="shot-box">מקום לצילום מסך</div>
+        <figcaption>צילום מסך: דוגמה לעמוד משפחתי מוגמר, בלי פרטים אישיים</figcaption>
+      </figure>
+    </section>
+
+    <footer>
+      <p>נבנה בעזרת Grok Bot</p>
+    </footer>
+  </main>
+</body>
+</html>
