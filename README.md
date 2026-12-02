@@ -5,7 +5,7 @@
 מדריך קצר בעברית לשימוש בבוט ”שורשים“ ב־Grok Bot: לחקור את ההיסטוריה של המשפחה, בעיקר משפחות יהודיות מאירופה שחיו בתקופת השואה, בעזרת בוט אחד שעושה את רוב העבודה.
 
 - הדף הציבורי: <https://rhinof.github.io/jewish-roots-guide/>
-- קישור לתבנית הבוט: [פתחו את הבוט שורשים](https://x.ai/bot/caEmZXmt9T06DKzBzn13E)
+- קישור לתבנית הבוט: [פתחו את הבוט שורשים](https://x.ai/bot/z3-tCgbh41NyjxIC1ke6i)
 - הורדת Grok Bot: <https://x.ai/bot>
 - מדריך רשמי לתחילת העבודה: <https://docs.x.ai/grok-bot/get-started>
 - מדריך תקלות: <https://docs.x.ai/grok-bot/troubleshooting>
