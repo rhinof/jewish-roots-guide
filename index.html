@@ -1,482 +1,67 @@
-<!DOCTYPE html>
-<html lang="he" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="עוזרת לחקור את ההיסטוריה של המשפחה היהודית שלך בתקופת השואה. מדריך לבוט שורשים בעברית.">
-  <title>שורשים: מדריך קצר לחקר המשפחה</title>
-  <style>
-    :root {
-      --bg: #f4eee4;
-      --paper: #fffaf2;
-      --ink: #2a221b;
-      --muted: #5c5046;
-      --rule: #e0d3c2;
-      --accent: #3e5844;
-      --accent-soft: #e7efe6;
-      --wood: #8a5a32;
-      --wood-soft: #f3e6d6;
-      --dash: #c4a078;
-      --shadow: 0 1px 2px rgba(42, 34, 27, 0.06), 0 10px 28px rgba(42, 34, 27, 0.06);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background:
-        radial-gradient(ellipse at top, #faf6ee 0%, var(--bg) 55%);
-      color: var(--ink);
-      font-family: "IBM Plex Sans Hebrew", "Heebo", "Rubik", "Alef", "Segoe UI", "David", "Noto Sans Hebrew", "Tahoma", Arial, sans-serif;
-      font-size: 1.125rem;
-      line-height: 1.75;
-      text-rendering: optimizeLegibility;
-    }
-    .wrap {
-      width: min(42rem, calc(100% - 2rem));
-      margin: 0 auto;
-      padding: 2.25rem 0 4rem;
-    }
-    header.hero {
-      padding: 2.5rem 0 2rem;
-      border-bottom: 1px solid var(--rule);
-      margin-bottom: 2.25rem;
-    }
-    .mark {
-      display: inline-block;
-      font-size: 0.8rem;
-      letter-spacing: 0.14em;
-      color: var(--accent);
-      font-weight: 600;
-      margin: 0 0 0.7rem;
-    }
-    h1 {
-      font-family: "Frank Ruhl Libre", "Miriam Libre", "Georgia", "Times New Roman", "David", serif;
-      font-size: clamp(2rem, 5.5vw, 2.75rem);
-      font-weight: 700;
-      line-height: 1.25;
-      letter-spacing: -0.01em;
-      margin: 0 0 0.9rem;
-    }
-    .lede {
-      font-size: 1.2rem;
-      color: var(--muted);
-      margin: 0;
-      max-width: 36rem;
-    }
-    h2 {
-      font-family: "Frank Ruhl Libre", "Miriam Libre", "Georgia", "Times New Roman", "David", serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      line-height: 1.35;
-      margin: 2.4rem 0 0.7rem;
-      color: var(--ink);
-    }
-    p { margin: 0 0 1rem; text-wrap: pretty; }
-    ul, ol { margin: 0 0 1.1rem; padding: 0 1.2rem 0 0; }
-    li { margin: 0 0 0.45rem; text-wrap: pretty; }
-    h1, h2, .lede { text-wrap: balance; }
-    li::marker { color: var(--accent); }
-    strong { font-weight: 650; }
-    a {
-      color: var(--wood);
-      text-underline-offset: 0.18em;
-    }
-    a:hover { color: var(--accent); }
-    a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-      border-radius: 2px;
-    }
-    .card {
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-      padding: 1.15rem 1.25rem 1.05rem;
-      margin: 0 0 1.15rem;
-    }
-    .steps {
-      list-style: none;
-      padding: 0;
-      counter-reset: step;
-    }
-    .steps li {
-      position: relative;
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-      padding: 1.05rem 1.15rem 1.05rem 1.15rem;
-      margin: 0 0 0.85rem;
-      padding-right: 3.6rem;
-    }
-    .steps li::before {
-      counter-increment: step;
-      content: counter(step);
-      position: absolute;
-      right: 1rem;
-      top: 1.1rem;
-      width: 1.85rem;
-      height: 1.85rem;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      line-height: 1;
-    }
-    .ph {
-      display: inline;
-      background: var(--wood-soft);
-      border: 1px dashed var(--dash);
-      color: #6a4524;
-      padding: 0.05em 0.4em;
-      border-radius: 5px;
-      font-size: 0.95em;
-      white-space: nowrap;
-    }
-    .ph-row { margin: 0.35rem 0 0.15rem; }
-    figure.shot {
-      margin: 0.7rem 0 0.2rem;
-    }
-    .shot-box {
-      height: 6.5rem;
-      border: 1.5px dashed var(--dash);
-      border-radius: 12px;
-      background:
-        repeating-linear-gradient(
-          -45deg,
-          transparent,
-          transparent 8px,
-          rgba(196, 160, 120, 0.07) 8px,
-          rgba(196, 160, 120, 0.07) 16px
-        ),
-        #faf4ea;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #8a6a48;
-      font-size: 0.95rem;
-    }
-    figcaption {
-      margin-top: 0.4rem;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-    .note {
-      background: var(--accent-soft);
-      border-inline-start: 4px solid var(--accent);
-      border-radius: 10px;
-      padding: 0.8rem 1rem;
-      margin: 0 0 1.2rem;
-      color: var(--ink);
-    }
-    .times {
-      display: grid;
-      gap: 0.7rem;
-    }
-    @media (min-width: 640px) {
-      .times { grid-template-columns: 1fr 1fr 1fr; }
-    }
-    .times div {
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      border-radius: 12px;
-      padding: 0.9rem 1rem;
-    }
-    .times strong {
-      display: block;
-      color: var(--accent);
-      font-size: 0.95rem;
-      margin-bottom: 0.2rem;
-    }
-    .times span { color: var(--muted); font-size: 1rem; }
-    footer {
-      margin-top: 3rem;
-      padding-top: 1.3rem;
-      border-top: 1px solid var(--rule);
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
+<!doctype html><html lang="he" dir="rtl" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="שורשים מחפשת עבורכם בארכיונים ומכינה עמוד עם הסיפור המשפחתי, עץ משפחה, תמונות ומקורות. כך מתחילים ב־Grok Bot."><title>שורשים | מדריך לחקר המשפחה</title><style>:root{color-scheme:light;--ink:#232c26;--muted:#4e5d53;--green:#214a39;--paper:#f9f7f0;--line:#cbd3cb;--card:#eaf1e8}*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.68 Arial,"Noto Sans Hebrew",sans-serif}a{color:var(--green);text-underline-offset:.2em}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #9b5916;outline-offset:4px}.wrap{width:min(100% - 2.5rem,49rem);margin-inline:auto}.hero{background:#e9efe1;border-block-end:1px solid var(--line);padding-block:clamp(2.2rem,6vw,4.5rem) 2.4rem}.eyebrow,.label{font-size:.93rem;font-weight:700;color:var(--muted);margin:0 0 .65rem}.hero h1{max-width:17ch;font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.1;margin:.25em 0 .4em;letter-spacing:-.045em}.hero p:not(.eyebrow){max-width:41rem}.intro{font-size:1.24rem;margin-block:.9rem .45rem}.actions,nav{display:flex;flex-wrap:wrap;gap:.6rem 1rem}.actions{margin-block-start:1.5rem}.actions a,.copy{display:inline-flex;align-items:center;min-height:2.75rem;padding:.45rem .9rem;border:1px solid var(--green);border-radius:.45rem;text-decoration:none;font-weight:700}.primary{background:var(--green);color:#fff}.secondary,.copy{color:var(--green);background:transparent}nav{padding-block:1.2rem;border-block-end:1px solid var(--line);font-size:1rem}nav a{display:inline-flex;align-items:center;min-height:2.75rem}section{padding-block:1.65rem 1.8rem;border-block-end:1px solid var(--line)}h2{font-size:clamp(1.55rem,4vw,2.1rem);line-height:1.22;margin:0 0 .65rem;color:var(--green)}h3{font-size:1.15rem;margin:0 0 .3rem}p{margin:.7rem 0}.steps{padding-inline-start:1.5rem;margin:.75rem 0 0}.steps li+li{margin-block-start:.8rem}li::marker{color:var(--green);font-weight:700}.example,.note{background:#fffdf9;border:1px solid var(--line);border-inline-start:4px solid var(--green);border-radius:.45rem;padding:.85rem 1rem;margin-block:1rem}.note{background:var(--card)}.example p:last-of-type,.note p{margin-block-end:0}.prompt{margin-block-start:.25rem}.copy{margin-block-start:.75rem;cursor:pointer;font-family:inherit;font-size:.95rem}.copy[hidden]{display:none}details{border-block-end:1px solid var(--line);padding-block:.25rem}details:last-child{border-block-end:none}summary{display:list-item;min-height:2.75rem;padding-block:.5rem;cursor:pointer;color:var(--green);font-weight:700}details>p,details>ul{margin-block:.1rem .75rem}.say{color:var(--muted)}footer{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem 1rem;padding-block:1.45rem 2rem;font-size:.96rem;color:var(--muted)}.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip:focus{position:absolute;z-index:1;background:#fff;padding:.6rem}@media(max-width:32rem){.actions a{width:100%;justify-content:center}section{padding-block:1.35rem}body{font-size:1.0625rem}}@media print{body,.hero{background:#fff;font-size:11pt}nav,.actions,.copy,footer a,.skip{display:none!important}.hero{padding-block:0 1rem}.hero h1{font-size:29pt}section{padding-block:.6rem}.example,.note{break-inside:avoid}}.contents{padding-inline-start:1.4rem}.contents li+li{margin-block-start:.38rem}.note p+p{padding-block-start:.2rem}</style></head><body><a class="skip" href="#main">דילוג לתוכן</a>
+<header class="hero"><div class="wrap">
+<p class="eyebrow">שורשים | מדריך לחקר המשפחה</p>
+<h1>הסיפור של המשפחה, במקום אחד</h1>
+<p class="intro">עוזרת לחקור את ההיסטוריה של המשפחה היהודית שלך בתקופת השואה</p>
+<p>כתבו ל״שורשים״ בעברית את מה שאתם יודעים על המשפחה. היא תחפש עבורכם בארכיונים, תקרא מסמכים שתצליח לאתר, ותכין ב־Grok Bot עמוד משפחתי עם הסיפור, עץ משפחה, תמונות, ככל שיש, וקישורים למקורות.</p>
+<p>אפשר להתחיל משם אחד, מעיירה ששמעתם עליה או מתמונה ישנה. אתם בוחרים את מי לחקור ומה חשוב לכם לברר. ״שורשים״ עושה את החיפוש ואת הבדיקה.</p>
+<div class="actions"><a class="primary" href="https://x.ai/bot/caEmZXmt9T06DKzBzn13E">פתיחת ״שורשים״ ב־Grok Bot</a><a class="secondary" href="#start">איך מתחילים</a></div>
+</div></header>
+<main id="main" class="wrap">
+<nav aria-label="תוכן המדריך"><a href="#start">שלושה צעדים להתחלה</a><a href="#research">איך המחקר מתנהל</a><a href="#share">העמוד המשפחתי</a></nav>
 
-    h3 {
-      font-family: "Frank Ruhl Libre", "Miriam Libre", "Georgia", "Times New Roman", "David", serif;
-      font-size: 1.18rem;
-      font-weight: 700;
-      line-height: 1.4;
-      margin: 1.6rem 0 0.55rem;
-    }
-    .template-link {
-      display: block;
-      margin: 0.55rem 0 0.3rem;
-      padding: 0;
-      border: none;
-      border-radius: 12px;
-      background: var(--accent);
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-    .template-link a {
-      display: block;
-      padding: 0.9rem 1.1rem;
-      color: #f4faf5;
-      text-decoration: none;
-      font-size: 1.12rem;
-      font-weight: 700;
-      border-radius: 12px;
-    }
-    .template-link a:hover,
-    .template-link a:focus-visible {
-      color: #fff;
-      background: #334a38;
-    }
+<section id="start"><h2>מתחילים בשלושה צעדים</h2>
+<ol class="steps">
+<li><strong>מתקינים את Grok Bot ונכנסים לחשבון.</strong> במחשב מורידים דרך <a href="https://x.ai/bot">אתר Grok Bot</a>. בטלפון משתמשים בקישורי ההורדה ב<a href="https://docs.grok.com/grok-bot/mobile">מדריך לאייפון ולאנדרואיד</a>. צריך מנוי מתאים. לפני שקונים מנוי, <a href="https://docs.grok.com/grok-bot/get-started#2-sign-in">בדקו אם כבר יש לכם גישה</a>.</li>
+<li><strong>מוסיפים את ״שורשים״.</strong> פותחים את <a href="https://x.ai/bot/caEmZXmt9T06DKzBzn13E">עמוד ״שורשים״</a> ולוחצים על <bdi lang="en">Add to Grok Bot</bdi>. הלחיצה מוסיפה עותק משלכם לאפליקציה.</li>
+<li><strong>פותחים את השיחה וכותבים ״שלום״.</strong> ״שורשים״ תשאל שאלה אחת בכל פעם. ענו ממה שאתם זוכרים. אפשר לומר ״לא ידוע״, לעצור באמצע ולחזור לשיחה אחר כך.</li>
+</ol>
+<div class="example"><p class="label">אם נוח יותר להתחיל בדוגמה, אפשר להעתיק ולהחליף את הפרטים</p>
+<p class="prompt">שלום, אני רוצה לדעת איפה סבתא שלי, רבקה לוי, גרה לפני המלחמה. במשפחה אמרו שהיא הייתה מלובלין, אבל אני לא יודע אם התכוונו לעיר או לאזור.</p><button type="button" class="copy" hidden>העתקת ההודעה</button></div>
+<details><summary>מה כדאי להכין מראש?</summary><p>אם יש לכם שם נעורים, איות נוסף, מקום או שנה משוערת, רשמו אותם. גם תמונה, מכתב או תעודה יכולים לעזור. בתמונה עם כיתוב, צלמו גם את הצד האחורי. אין צורך לאסוף הכול לפני השיחה, ואפשר להתחיל בלי להעלות קובץ. לפני שמצרפים צילום, הסתירו פרטים אישיים שאינם נחוצים למחקר.</p></details>
+</section>
 
-    .template-link-hero {
-      margin: 1.2rem 0 0;
-      max-width: 24rem;
-    }
-    figure.shot img.shot-img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 12px;
-      border: 1px solid var(--rule);
-      background: #fff;
-      box-shadow: var(--shadow);
-    }
-    .rules {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 1.1rem;
-      counter-reset: rule;
-    }
-    .rules li {
-      position: relative;
-      padding: 0.55rem 3.1rem 0.55rem 0.2rem;
-      border-bottom: 1px solid var(--rule);
-      margin: 0;
-    }
-    .rules li:last-child { border-bottom: 0; }
-    .rules li::before {
-      counter-increment: rule;
-      content: counter(rule);
-      position: absolute;
-      right: 0;
-      top: 0.6rem;
-      width: 1.6rem;
-      height: 1.6rem;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      line-height: 1;
-    }
-    .file-link {
-      font-size: 0.95rem;
-    }
-    @media (max-width: 639px) {
-      body { font-size: 1.05rem; }
-      .wrap { width: min(42rem, calc(100% - 1.5rem)); padding-top: 1.4rem; }
-      header.hero { padding-top: 1.4rem; }
-      .steps li { padding-right: 3.3rem; }
-      .shot-box { height: 5.6rem; }
-    }
-    @media print {
-      body { background: #fff; font-size: 11pt; }
-      .card, .steps li, .times div { box-shadow: none; }
-      .shot-box { break-inside: avoid; }
-      a { color: inherit; text-decoration: none; }
-    }
-  </style>
-</head>
-<body>
-  <main class="wrap">
-    <header class="hero">
-      <p class="mark">מדריך למשתמש</p>
-      <h1>חוקרים את שורשי המשפחה עם ”שורשים“</h1>
-      <p class="lede">עוזרת לחקור את ההיסטוריה של המשפחה היהודית שלך בתקופת השואה.</p>
-      <div id="template-link" class="template-link template-link-hero"><a href="https://x.ai/bot/caEmZXmt9T06DKzBzn13E">פתחו את הבוט שורשים</a></div>
-    </header>
+<section id="research"><h2>״שורשים״ עושה את עבודת החיפוש</h2>
+<p>אחרי השיחה הראשונה היא תציע מה לחפש ובאילו מקורות. אתם מאשרים את הכיוון, והיא מתחילה לעבוד ברקע. המחקר יכול להתחיל בחיים לפני המלחמה ולהמשיך לשאלה מה קרה לבני המשפחה בשואה ואיפה חיו אחריה.</p>
+<p>היא מנסה איותים שונים של השם, מחפשת במאגרים כמו יד ושם, ארכיון ארולזן וארכיונים בפולין, ומצליבה פרטים בין מסמכים. כשיש סריקה נגישה, היא פותחת וקוראת אותה. מסמכים בשפה אחרת אפשר לבקש ממנה לתרגם לעברית. כשצריך לפנות לארכיון, היא יכולה להכין מכתב בשפת הארכיון ולצרף תרגום לעברית כדי שתוכלו לקרוא ולאשר.</p>
+<aside class="note"><h3>מתי ״שורשים״ תצטרך אתכם?</h3><p>כשחסר פרט שאולי ידוע רק למשפחה, כשיש כמה כיוונים ואתם רוצים לבחור במה להתמקד, או כשצריך לאשר פנייה שהיא כבר הכינה.</p><p>אם ״שורשים״ לא יכולה לגשת למסמך, היא תבדוק אם יש עותק במקום אחר או אם אפשר לבקש אותו מהארכיון. רק אם הגישה תלויה בכם, למשל כשמסמך כבר נמצא אצלכם, היא תבקש את מה שחסר. אל תכתבו בצ׳אט סיסמאות, קודי אימות או פרטי אשראי.</p></aside>
+</section>
 
-    <section id="ma-ze">
-      <h2>מה זה?</h2>
-      <p>”שורשים“ היא עוזרת לחקור את ההיסטוריה של המשפחה היהודית שלך בתקופת השואה. היא מדברת איתך בעברית, שואלת שאלות פשוטות, מחפשת במאגרים ובארכיונים, כותבת בשבילך מכתבים (בשפת הארכיון, עם תרגום אליך), ובסוף בונה <strong>עמוד משפחתי יפה</strong> עם הסיפור, עץ משפחה, תמונות ורשימת מקורות. את כל זה אפשר לשלוח לבני המשפחה בקישור.</p>
-      <p class="note">אין צורך לדעת כלום על בינה מלאכותית. מספיק לדעת לכתוב הודעה בטלפון.</p>
-    </section>
+<section id="check"><h2>איך ״שורשים״ בודקת מה מצאה</h2>
+<p>אם ״שורשים״ מוצאת שם מוכר, היא פותחת את המסמך, כשהוא נגיש, ומשווה פרטים כמו גיל, מקום מגורים ושמות בני המשפחה. כך היא בודקת אם זה האדם שחיפשה או מישהו עם אותו שם.</p><p>בסיכום היא מביאה את המקורות ומציינת מה כתוב במסמך, מה בא מעדות משפחתית ומה עדיין לא הוכרע. אם מצאה רק רישום בקטלוג, היא תציין שלא ראתה את המסמך עצמו. אם מקורות סותרים זה את זה, היא תציג את שתי הגרסאות.</p>
+<p>אם יש ממצא שתרצו ש״שורשים״ תבדוק שוב, אפשר לכתוב:</p>
+<div class="example"><p class="prompt">תבדקי שוב אם זו באמת רבקה לוי מהמשפחה שלנו. השווי את הפרטים בין המקורות וסכמי לי מה הצלחת לאמת ומה עדיין פתוח.</p><button type="button" class="copy" hidden>העתקת ההודעה</button></div>
+</section>
 
-    <section id="lehakhin">
-      <h2>מה כדאי להכין מראש</h2>
-      <p>אף אחד מהפריטים האלה אינו חובה. אם אין לכם כלום מזה, זה בסדר. ”שורשים“ תתחיל ממה שיש.</p>
-      <div class="card">
-        <ul>
-          <li><strong>שמות:</strong> שמות הסבא והסבתא, כולל שם נעורים של הסבתא, וכל כינוי או איות שהמשפחה מכירה.</li>
-          <li><strong>מקומות:</strong> מאיזו עיירה או עיר, ובערך באילו שנים. גם אם אתם לא בטוחים באיות.</li>
-          <li><strong>מסמכים:</strong> תעודות, מכתבים, דרכונים, תעודות עלייה, עדויות. מצלמים בטלפון, ואפשר להעלות אחר כך.</li>
-          <li><strong>תמונות ישנות:</strong> כולל גב התמונה, אם יש עליו כתב יד.</li>
-          <li><strong>אנשים:</strong> מי עוד במשפחה יודע משהו. מספיק שם וקרבה, לא טלפון.</li>
-        </ul>
-      </div>
-    </section>
+<section id="share"><h2>מה מקבלים: עמוד משפחתי ב־Grok Bot</h2>
+<p>״שורשים״ מרכזת את מה שנמצא בעמוד שאפשר לקרוא ולשמור. גם אם המחקר עדיין פתוח, אפשר לבקש ממנה להכין טיוטה ממה שכבר יש ולעדכן אותה כשמגיע מסמך נוסף.</p>
+<ul class="contents">
+<li><strong>הסיפור המשפחתי:</strong> איפה חיו, מה השתנה לאורך השנים ומה ידוע על גורלם.</li>
+<li><strong>עץ משפחה:</strong> מי היו בני המשפחה ומה הקשר ביניהם, לפי מה שניתן לברר.</li>
+<li><strong>תמונות ומקורות:</strong> תמונות עם כיתובים כשיש, וקישורים למסמכים שעליהם הסיפור נשען.</li>
+</ul>
+<p>שמרו אצלכם עותק של מסמכים ותמונות שחשוב לכם לשמור. העמוד עצמו נשאר פרטי עד שתבחרו לשתף אותו. לפני שיתוף, עברו על השמות, הכיתובים והרשאות השימוש בתמונות. אל תפרסמו פרטים מזהים או תמונות של בני משפחה חיים בלי הסכמתם.</p>
+<details><summary>איך משתפים עם המשפחה?</summary><p>פותחים את העמוד ובוחרים <bdi lang="en">Share</bdi> (שיתוף). בחירה ב־<bdi lang="en">Anyone with the link</bdi> מאפשרת לכל מי שקיבל את הקישור, גם בהעברה, לפתוח אותו בלי להתחבר. בחשבון אישי אין אפשרות להזמין לעמוד רק אנשים מסוימים. אם העמוד מיועד לכמה קרובים בלבד, השאירו אותו פרטי ובקשו מ״שורשים״ להכין קובץ נפרד שתוכלו לשלוח להם. <a href="https://docs.grok.com/grok-bot/files-and-results#share-a-page">פרטי השיתוף ב־Grok Bot</a>.</p></details>
+</section>
 
-    <section id="hathala">
-      <h2>איך מתחילים</h2>
-      <p>שלושה צעדים. זה הכול.</p>
-      <ol class="steps">
-        <li>
-          <strong>נרשמים ל־Grok Bot</strong> ופותחים חשבון.
-          <p>מורידים את האפליקציה מ־<a href="https://x.ai/bot">דף ההורדה של Grok Bot</a>. מדריך מפורט, כולל הרשמה, נמצא ב־<a href="https://docs.x.ai/grok-bot/get-started">המדריך הרשמי לתחילת העבודה</a>. השימוש כלול במנוי Premium ומעלה ב־The X Subscription.</p>
-          <figure class="shot">
-            <img class="shot-img" src="images/download-page.png" alt="דף ההורדה של Grok Bot, עם כפתורי הורדה למערכות הפעלה שונות">
-            <figcaption>דף ההורדה של Grok Bot. בכל מחשב מופיע כפתור ההורדה המתאים לו. הצילום הזה נעשה במחשב Linux, ולכן נראה כאן הכפתור של Linux.</figcaption>
-          </figure>
-        </li>
-        <li>
-          <strong>פותחים את התבנית</strong> ומוסיפים את הבוט ”שורשים“.
-          <div id="template-link-steps" class="template-link"><a href="https://x.ai/bot/caEmZXmt9T06DKzBzn13E">פתחו את הבוט שורשים</a></div>
-          <figure class="shot">
-            <img class="shot-img" src="images/template-page.png" alt="דף התבנית של הבוט שורשים, עם הכפתור Add to Grok Bot">
-            <figcaption>דף התבנית של הבוט שורשים. לוחצים על Add to Grok Bot כדי להוסיף אותה.</figcaption>
-          </figure>
-          <figure class="shot">
-            <img class="shot-img" src="images/app-welcome.png" alt="המחשה: הבוט שורשים מופיע ברשימת הבוטים ופותח בברכת שלום">
-            <figcaption>המחשה: אחרי ההוספה, הבוט שורשים מופיע ברשימה ופותח בברכת שלום.</figcaption>
-          </figure>
-        </li>
-        <li>
-          <strong>כותבים לה ”שלום“</strong> ועונים על השאלות.
-          <figure class="shot">
-            <img class="shot-img" src="images/app-interview.png" alt="המחשה: שיחה ראשונה שבה המשתמש מספר על משפחת סבא מפולין והבוט שואל שאלות">
-            <figcaption>המחשה: כך נראית השיחה הראשונה. השמות בדויים.</figcaption>
-          </figure>
-        </li>
-      </ol>
-    </section>
+<section id="example"><h2>איך ״שורשים״ נולדה</h2>
+<p>״שורשים״ נולדה ממחקר של גיא ברון על סבו וסבתו, דוד והינדה. במהלך המחקר נמצא רישום הנישואין שלהם באיזביצה, עם חתימותיהם בתחתית הדף. גיא בנה את ״שורשים״ כדי שגם משפחות אחרות יוכלו לחקור שאלות כאלה בלי ללמוד קודם איך עובדים עם ארכיונים.</p>
+</section>
 
-    <section id="siaha">
-      <h2>מה יקרה בשיחה הראשונה</h2>
-      <p>”שורשים“ תשאל שאלה אחת בכל פעם: איך לקרוא לכם, את מי חוקרים, שמות, מקומות, מה יש בבית. זה לוקח כעשרים עד שלושים דקות, ואפשר לעצור באמצע ולהמשיך בכל זמן. בסוף היא תציע תוכנית עבודה ותבקש אישור להתחיל.</p>
-      <figure class="shot">
-        <img class="shot-img" src="images/app-results.png" alt="המחשה: סיכום ממצאים על משפחת לוי מלובלין, משפחה בדויה">
-        <figcaption>המחשה: דוגמה לסיכום ממצאים על משפחה בדויה, משפחת לוי מלובלין.</figcaption>
-      </figure>
-    </section>
-
-    <section id="me-akhshav">
-      <h2>מה היא עושה מעכשיו</h2>
-      <ul>
-        <li>מחפשת בשמות הנספים ב”יד ושם“, בארכיון ארולזן, במוזיאון השואה בוושינגטון, ב־JewishGen ובמאגרי ארכיונים בפולין.</li>
-        <li>בודקת ספרי יזכור של העיירה.</li>
-        <li>כותבת מכתבים לארכיונים ולרשויות, <strong>ומראה לכם כל מכתב ותרגומו לפני שהוא יוצא</strong>.</li>
-        <li>מחברת את כל המידע לסיפור אחד ובונה עמוד.</li>
-      </ul>
-    </section>
-
-    <section id="zman">
-      <h2>כמה זמן זה לוקח?</h2>
-      <div class="times">
-        <div>
-          <strong>חיפוש ראשוני</strong>
-          <span>מספר ימים, במאגרים הפתוחים.</span>
-        </div>
-        <div>
-          <strong>תשובות מארכיונים</strong>
-          <span>שבועות עד חודשים, ולפעמים יותר משנה. ארכיון ארולזן מציין עד 13 חודשים. זה נורמלי.</span>
-        </div>
-        <div>
-          <strong>עמוד ראשון</strong>
-          <span>אפשר לקבל תוך שבוע או שבועיים, לפי מה שכבר ידוע. הוא יתעדכן כשיגיעו תשובות.</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="ma-osim">
-      <h2>מה אתם צריכים לעשות</h2>
-      <ul>
-        <li>לענות לשאלות ולשלוח צילומים.</li>
-        <li>לאשר או לדחות: מכתבים, פרסום תמונות, ניסוח הסיפור.</li>
-        <li>לפעמים נבקש ממך לפתוח קישור לסריקה בארכיון, להוריד או לצלם, ולשלוח את התמונה לכאן. זה קורה בעיקר בסריקות מפולין.</li>
-        <li>לפעמים: להיכנס בעצמכם לאתר שדורש סיסמה או קוד (שורשים תבקש ותסביר).</li>
-        <li>לפעמים: לגשת ללשכת האוכלוסין לקבל מסמך, או לשלם אגרה לארכיון. שורשים תסביר למי, כמה ולמה, והתשלום תמיד בידיים שלכם.</li>
-      </ul>
-    </section>
-
-    <section id="privacy">
-      <h2>פרטיות: מה חשוב לדעת</h2>
-      <div class="card">
-        <ul>
-          <li><strong>שום דבר לא נשלח בשמכם בלי אישור מפורש.</strong> כל מייל, מכתב וטופס יוצגו לכם קודם.</li>
-          <li>סיסמאות, קודי אימות ומספרי כרטיס אשראי <strong>לא נכתבים בצ'אט</strong>. אם נדרש משהו כזה, תקבלו הנחיה איך להזין אותו בצורה בטוחה.</li>
-          <li>מספרי זהות, כתובות, טלפונים ושמות של ילדים <strong>לא יופיעו בעמוד</strong> בלי שתאשרו.</li>
-          <li>בני משפחה חיים: לפני שמזכירים אותם בעמוד, ”שורשים“ תשאל אתכם.</li>
-          <li>שימו לב: העמוד הוא קישור. מי שיש לו את הקישור יכול לראות. תחליטו למי לשלוח.</li>
-          <li>המסמכים המקוריים נשמרים אצלכם. מומלץ לשמור עותק גם בדרייב או במחשב.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="ktivah">
-      <h2>איך כותבים על מי שנרצחו</h2>
-      <p>”שורשים“ כותבת רק מה שיש לו מקור. אם משהו לא ידוע, יהיה כתוב ”לא ידוע“ ולא ניחוש. הסיפור יכיל את מה שמתועד ואת מה שסיפרו בני המשפחה, עם ציון מי סיפר. זה יכול להיות מרגש וגם כואב. אפשר לעצור בכל רגע ולבקש הפסקה.</p>
-    </section>
-
-
-    <section id="inside">
-      <h2>מה יש בתוך הבוט</h2>
-      <p>לבוט ”שורשים“ יש שלושה כישורים, ועוד שנים־עשר כללים קבועים. הם כבר בתוכו, ואתם לא צריכים להגדיר אותם. כאן אפשר לקרוא אותם במלואם.</p>
-      <h3>שלושת הכישורים</h3>
-      <div class="card">
-        <p><strong><a href="skills/roots-getting-started/">היכרות ראשונה</a></strong></p>
-        <p>ראיון פתיחה בעברית, שאלה אחת בכל פעם: את מי חוקרים, שמות, מקומות, מסמכים ותמונות. בסוף נבנית תוכנית מחקר, ורק אחרי אישור מתחילים.</p>
-        <p class="file-link"><a href="skills/roots-getting-started/">לקרוא את הכישור במלואו</a></p>
-      </div>
-      <div class="card">
-        <p><strong><a href="skills/roots-research-method/">שיטת העבודה</a></strong></p>
-        <p>איך מתקדמים מהראיון עד העמוד המשפחתי: ארכיונים, גורלות, תמונות, כתיבה ועריכה פעם אחת. כולל איך מגיעים לסריקות מפולין בלי להסתבך.</p>
-        <p class="file-link"><a href="skills/roots-research-method/">לקרוא את הכישור במלואו</a></p>
-      </div>
-      <div class="card">
-        <p><strong><a href="skills/roots-jewish-genealogy-sources/">מקורות לחקר משפחות יהודיות</a></strong></p>
-        <p>איפה מחפשים ואיך פונים: יד ושם, ארולזן, מוזיאון השואה בוושינגטון, JewishGen, ארכיונים בפולין, ספרי יזכור, רישומים בארץ ועוד.</p>
-        <p class="file-link"><a href="skills/roots-jewish-genealogy-sources/">לקרוא את הכישור במלואו</a></p>
-      </div>
-      <h3>שנים־עשר הכללים</h3>
-      <p>הפירוט המלא נמצא ב<a href="bot/">הוראות הבוט</a>.</p>
-      <div class="card">
-        <ol class="rules">
-        <li><strong>כותבים רק מה שידוע.</strong> אין ציטוטים, רגשות או סצנות מומצאים. מה שלא ידוע נכתב כלא ידוע.</li>
-        <li><strong>שמות זהים.</strong> שני אנשים עם אותו שם אינם בהכרח אותו אדם. זיהוי מאושר רק עם שני פרטים עצמאיים.</li>
-        <li><strong>מקור אחד לנתונים.</strong> כל המידע נשמר במקום אחד, בלי כפילויות. תיקון נעשה פעם אחת.</li>
-        <li><strong>עריכת לשון פעם אחת.</strong> כל טקסט לעמוד נבדק פעם אחת, מאושר, ומתפרסם בלי סבב נוסף.</li>
-        <li><strong>תלויות לפני עבודה במקביל.</strong> לא מתחילים משימה שתלויה בתוצאה שעוד לא הגיעה.</li>
-        <li><strong>צריכה מתונה.</strong> לא פותחים חקירה רחבה בלי צורך, ולפני עבודה גדולה שואלים אם זה שווה.</li>
-        <li><strong>כל דבר שיוצא החוצה מוצג קודם.</strong> מייל, מכתב או טופס יוצאים רק אחרי שהמשתמש ראה ואישר.</li>
-        <li><strong>פרטיות.</strong> לא מפרסמים מספרי זהות, כתובות, טלפונים או שמות של ילדים בלי אישור.</li>
-        <li><strong>ההחלטות של בעל הפרויקט.</strong> ניסוח, פרסום תמונה ועובדה חדשה מוצגים למשתמש. אפשר להציע, לא להחליט במקומו.</li>
-        <li><strong>רגישות.</strong> על מי שנרצחו כותבים את שמם ואת מה שמתועד, בלי עיטורים ובלי ניחושים.</li>
-        <li><strong>זכויות וקבצים.</strong> שומרים עותק של כל סריקה. לפני פרסום בודקים אם יש הגבלת שימוש.</li>
-        <li><strong>סיכום קצר בסוף יום עבודה.</strong> בודקים איפה בזבזנו זמן או כפלנו עבודה, בלי להטריד את המשתמש סתם.</li>
-        </ol>
-      </div>
-      <h3>למתקדמים</h3>
-      <p class="note">מי שמעדיף להקים את הבוט בעצמו, בלי קישור התבנית, יכול ליצור בוט חדש ב־Grok Bot, להדביק לתוכו את <a href="bot/">הוראות הבוט</a>, ולהוסיף את שלושת הכישורים אחד־אחד. לרוב אין צורך בזה: אפשר להתחיל בלחיצה על ”פתחו את הבוט שורשים“.</p>
-    </section>
-
-    <section id="help">
-      <h2>אם משהו לא עובד</h2>
-      <p>כתבו לה: ”לא ברור לי מה קורה“ או ”בואי נתחיל מהתחלה“. היא תסביר שוב.</p>
-      <p>לבעיות טכניות באפליקציה ראו את <a href="https://docs.x.ai/grok-bot/troubleshooting">מדריך התקלות של Grok Bot</a>.</p>
-    </section>
-
-    <footer>
-      <p>נבנה בעזרת Grok Bot</p>
-    </footer>
-  </main>
-</body>
-</html>
+<section id="more"><h2>עזרה ומידע נוסף</h2>
+<details><summary>״שורשים״ לא מופיעה באפליקציה</summary><p>ודאו שנכנסתם ל־Grok Bot, חזרו לקישור של ״שורשים״ ולחצו על <bdi lang="en">Add to Grok Bot</bdi>. אם ההוספה מהטלפון לא עובדת, נסו מהמחשב עם אותו חשבון. <a href="https://docs.grok.com/grok-bot/troubleshooting">עזרה בתקלות</a>.</p></details>
+<details><summary>באילו מקורות ״שורשים״ משתמשת?</summary><p>החיפוש תלוי באדם, במקום ובשנים. בין המקורות: <a href="https://collections.yadvashem.org/he/names">יד ושם</a>, <a href="https://collections.arolsen-archives.org/en/search">ארכיון ארולזן</a>, <a href="https://www.jewishgen.org/databases/">JewishGen</a> ו<a href="https://www.szukajwarchiwach.gov.pl/en/strona_glowna">הארכיונים הממלכתיים בפולין</a>. ראו גם את <a href="https://rhinof.github.io/jewish-roots-guide/skills/roots-jewish-genealogy-sources/">רשימת המקורות של ״שורשים״</a>.</p></details>
+</section>
+</main>
+<footer class="wrap"><p>שורשים | מדריך לחקר משפחות יהודיות</p><a href="#top">חזרה לראש העמוד</a></footer>
+<div class="sr" role="status" id="copy-status"></div><script>for(const b of document.querySelectorAll(".copy")){
+b.hidden=false;
+b.addEventListener("click",async()=>{
+const p=b.parentElement.querySelector(".prompt");const status=document.querySelector("#copy-status");
+try{
+if(navigator.clipboard){await navigator.clipboard.writeText(p.textContent.trim());}
+else{const t=document.createElement("textarea");t.value=p.textContent.trim();t.style.position="fixed";t.style.opacity="0";document.body.append(t);t.select();let ok;try{ok=document.execCommand("copy");}finally{t.remove();}if(!ok)throw Error("copy");}
+b.textContent="ההודעה הועתקה";status.textContent="ההודעה הועתקה ללוח.";
+}catch{const r=document.createRange();r.selectNodeContents(p);const s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent="יש להעתיק את הטקסט המסומן";status.textContent=b.textContent;}
+});
+}</script></body></html>
