@@ -233,6 +233,20 @@
       color: #fff;
       background: #334a38;
     }
+
+    .template-link-hero {
+      margin: 1.2rem 0 0;
+      max-width: 24rem;
+    }
+    figure.shot img.shot-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--rule);
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
     .rules {
       list-style: none;
       padding: 0;
@@ -288,6 +302,7 @@
       <p class="mark">מדריך למשתמש</p>
       <h1>חוקרים את שורשי המשפחה עם ”שורשים“</h1>
       <p class="lede">עוזרת לחקור את ההיסטוריה של המשפחה היהודית שלך בתקופת השואה.</p>
+      <div id="template-link" class="template-link template-link-hero"><a href="https://x.ai/bot/caEmZXmt9T06DKzBzn13E">פתחו את הבוט שורשים</a></div>
     </header>
 
     <section id="ma-ze">
@@ -316,25 +331,29 @@
       <ol class="steps">
         <li>
           <strong>נרשמים ל־Grok Bot</strong> ופותחים חשבון.
-          <div class="ph-row"><span class="ph">[קישור להורדה או להרשמה]</span></div>
+          <p>מורידים את האפליקציה מ־<a href="https://x.ai/bot">דף ההורדה של Grok Bot</a>. מדריך מפורט, כולל הרשמה, נמצא ב־<a href="https://docs.x.ai/grok-bot/get-started">המדריך הרשמי לתחילת העבודה</a>. השימוש כלול במנוי Premium ומעלה ב־The X Subscription.</p>
           <figure class="shot">
-            <div class="shot-box">מקום לצילום מסך</div>
-            <figcaption>צילום מסך: מסך ההרשמה</figcaption>
+            <img class="shot-img" src="images/download-page.png" alt="דף ההורדה של Grok Bot, עם כפתורי הורדה למערכות הפעלה שונות">
+            <figcaption>דף ההורדה של Grok Bot. בכל מחשב מופיע כפתור ההורדה המתאים לו. הצילום הזה נעשה במחשב Linux, ולכן נראה כאן הכפתור של Linux.</figcaption>
           </figure>
         </li>
         <li>
           <strong>פותחים את התבנית</strong> ומוסיפים את הבוט ”שורשים“.
-          <div id="template-link" class="template-link"><a href="https://x.ai/bot/caEmZXmt9T06DKzBzn13E">פתחו את הבוט שורשים</a></div>
+          <div id="template-link-steps" class="template-link"><a href="https://x.ai/bot/caEmZXmt9T06DKzBzn13E">פתחו את הבוט שורשים</a></div>
           <figure class="shot">
-            <div class="shot-box">מקום לצילום מסך</div>
-            <figcaption>צילום מסך: כפתור ההוספה</figcaption>
+            <img class="shot-img" src="images/template-page.png" alt="דף התבנית של הבוט שורשים, עם הכפתור Add to Grok Bot">
+            <figcaption>דף התבנית של הבוט שורשים. לוחצים על Add to Grok Bot כדי להוסיף אותה.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img class="shot-img" src="images/app-welcome.png" alt="המחשה: הבוט שורשים מופיע ברשימת הבוטים ופותח בברכת שלום">
+            <figcaption>המחשה: אחרי ההוספה, הבוט שורשים מופיע ברשימה ופותח בברכת שלום.</figcaption>
           </figure>
         </li>
         <li>
           <strong>כותבים לה ”שלום“</strong> ועונים על השאלות.
           <figure class="shot">
-            <div class="shot-box">מקום לצילום מסך</div>
-            <figcaption>צילום מסך: ההודעה הראשונה</figcaption>
+            <img class="shot-img" src="images/app-interview.png" alt="המחשה: שיחה ראשונה שבה המשתמש מספר על משפחת סבא מפולין והבוט שואל שאלות">
+            <figcaption>המחשה: כך נראית השיחה הראשונה. השמות בדויים.</figcaption>
           </figure>
         </li>
       </ol>
@@ -343,6 +362,10 @@
     <section id="siaha">
       <h2>מה יקרה בשיחה הראשונה</h2>
       <p>”שורשים“ תשאל שאלה אחת בכל פעם: איך לקרוא לכם, את מי חוקרים, שמות, מקומות, מה יש בבית. זה לוקח כעשרים עד שלושים דקות, ואפשר לעצור באמצע ולהמשיך בכל זמן. בסוף היא תציע תוכנית עבודה ותבקש אישור להתחיל.</p>
+      <figure class="shot">
+        <img class="shot-img" src="images/app-results.png" alt="המחשה: סיכום ממצאים על משפחת לוי מלובלין, משפחה בדויה">
+        <figcaption>המחשה: דוגמה לסיכום ממצאים על משפחה בדויה, משפחת לוי מלובלין.</figcaption>
+      </figure>
     </section>
 
     <section id="me-akhshav">
@@ -448,12 +471,7 @@
     <section id="help">
       <h2>אם משהו לא עובד</h2>
       <p>כתבו לה: ”לא ברור לי מה קורה“ או ”בואי נתחיל מהתחלה“. היא תסביר שוב.</p>
-      <p>לבעיות טכניות באפליקציה:</p>
-      <p class="ph-row"><span class="ph">[תמיכה של Grok Bot]</span></p>
-      <figure class="shot">
-        <div class="shot-box">מקום לצילום מסך</div>
-        <figcaption>צילום מסך: דוגמה לעמוד משפחתי מוגמר, בלי פרטים אישיים</figcaption>
-      </figure>
+      <p>לבעיות טכניות באפליקציה ראו את <a href="https://docs.x.ai/grok-bot/troubleshooting">מדריך התקלות של Grok Bot</a>.</p>
     </section>
 
     <footer>
